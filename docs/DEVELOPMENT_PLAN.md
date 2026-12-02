@@ -137,10 +137,17 @@ response and transfer declaration → exact derived JATS → installed JATS
 percentage arithmetic and optional table/denominator trace → independently
 replayed source-bound evidence receipt. The reported raw-byte hash is a
 continuity check, not proof of publisher authenticity or licensing. Synthetic
-OAI fixtures were accepted; no original PMC11845954 source was obtained, no
-scientific performance measured and no rights/custody privilege was granted.
-RW-01O remains blocked pending real permission-cleared original response bytes
-and independent source-context adjudication.
+OAI fixtures were accepted at that historical milestone; no rights/custody
+privilege was granted.
+
+**2026-12-02 follow-up:** The operator's [2026-12-02 original-source receipt](https://github.com/Smkzz/ResearchWitness/issues/35#issuecomment-7335538224) records one HTTP 200 PMC GetRecord capture and replay of the development-exposed article, 8 arithmetic matches, 2 correction-concordant candidates and 8 abstentions. All 18 original source locations were checked. [PR #115](https://github.com/Smkzz/ResearchWitness/pull/115) fixed only the offline JATS Archiving 1.4 envelope and nested licence syntax, reproducing the frozen numerical findings. Independent scientific review remains pending.
+The one-article result does not qualify the multi-family pilot. The next
+development experiment is specified in the
+[prospective selection design](PMC_SELECTION_FRAME.md#prospective-four-family-development-pilot--2026-12-02).
+RW-01O/RW-01Q remain blocked on separate source-context/lineage adjudication,
+new selected families, rights and complete attempt evidence; historical
+exact recovery remains 0/13. No protected evaluation or scientific efficacy
+claim follows from the real-source replay.
 
 ### RW-01P — installed source-mapped PRISMA record-flow check (merged)
 

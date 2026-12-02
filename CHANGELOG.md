@@ -2,6 +2,16 @@
 
 ## 0.3.1 — engineering preview candidate — UNRELEASED
 
+- [PR #115](https://github.com/Smkzz/ResearchWitness/pull/115) adds a narrow JATS Archiving 1.4 PMC envelope profile
+  with unique PMCID and concordant ALI/article-level licence declarations.
+  The operator's [2026-12-02 original-source receipt](https://github.com/Smkzz/ResearchWitness/issues/35#issuecomment-7335538224) records that
+  full replay reproduced all 18 frozen source-linked findings without
+  changing arithmetic detection. Two candidates agree with a known correction;
+  eight matches and eight abstentions are retained. The final PR head passed
+  13/13 checks; the merged commit passed 11/11 postmerge CI/CodeQL jobs.
+  Independent scientific review, multi-family validation and historical
+  source recovery are still pending. No new scientific-accuracy claim.
+
 - RW-04L: optional frozen-arm replay of exact alarm and no-alarm outcomes on
   explicitly marked affine box models. Baseline misses and clean negatives
   count only when every family member has a replayed completed non-alarm.
