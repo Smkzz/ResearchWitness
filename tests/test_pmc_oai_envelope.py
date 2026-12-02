@@ -146,6 +146,30 @@ def test_archiving_requires_unique_identity_and_agreeing_licence_evidence(old, n
         pmc.derive(raw, transfer(raw))
 
 
+@pytest.mark.parametrize("href", [b"href", b'xmlns:other="urn:other" other:href'])
+def test_direct_licence_link_requires_xlink_namespace(href):
+    raw = example().replace(b"<license xlink:href", b"<license " + href)
+    with pytest.raises(vb.BenchmarkError, match="ARTICLE_LICENSE_UNCLEAR"):
+        pmc.derive(raw, transfer(raw))
+
+
+@pytest.mark.parametrize(("template", "text"), [
+    (example, b"Creative Commons Attribution 4.0"),
+    (archiving_example, b"Article licence:"),
+])
+def test_licence_restriction_with_nonbreaking_space(template, text):
+    raw = template().replace(text, "All\u00a0rights reserved".encode())
+    with pytest.raises(vb.BenchmarkError, match="ARTICLE_LICENSE_CONTRADICTORY"):
+        pmc.derive(raw, transfer(raw))
+
+
+def test_licence_restriction_in_mixed_content_order():
+    raw = example().replace(b"Creative Commons Attribution 4.0",
+                            b"All<italic>rights</italic> reserved")
+    with pytest.raises(vb.BenchmarkError, match="ARTICLE_LICENSE_CONTRADICTORY"):
+        pmc.derive(raw, transfer(raw))
+
+
 def test_external_pin_replay_catches_mutated_source_record_and_claims():
     raw = example()
     source, record = pmc.derive(raw, transfer(raw))

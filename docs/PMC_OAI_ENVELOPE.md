@@ -30,7 +30,12 @@ This is a fictional template, not a valid original response or verified licence 
 The adapter accepts a single article identifier tagged `pmc` or `pmcid`.
 For the JATS Archiving 1.4 namespace, its supported CC BY 4.0 profile requires
 both the ALI text-mining reference and the article licence paragraph's XLink
-to identify the same declared licence. Other structures require review.
+to identify the same declared licence. This narrow profile accepts an
+attribute-free licence element with one ALI `ccbylicense` text-mining
+reference and one attribute-free licence paragraph. Its single URI link must
+display the corresponding HTTP or HTTPS licence URL. Additional qualifiers
+or a descriptive link label require review. The legacy direct-link profile
+requires the XLink namespace.
 
 Operate inside an existing private directory. Never commit original response, standalone article, raw review data or private receipts.
 

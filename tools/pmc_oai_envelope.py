@@ -79,6 +79,11 @@ def text_only(node: Node, code: str) -> str:
     return "".join(node.parts).strip()
 
 
+def _license_text(node: Node) -> str:
+    return "".join(part if isinstance(part, str) else _license_text(part)
+                   for part in node.parts)
+
+
 def parse_envelope(raw: bytes) -> Node:
     require(type(raw) is bytes and 0 < len(raw) <= MAX_ENVELOPE_BYTES,
             "ENVELOPE_BYTE_LIMIT")
@@ -293,8 +298,6 @@ def derive(raw: bytes, transfer: dict[str, Any]) -> tuple[bytes, dict[str, Any]]
     require(article_id in (numeric, "PMC" + numeric), "ARTICLE_PMC_ID_MISMATCH")
     permissions = one(children(article_meta, ns + "permissions"), "ARTICLE_PERMISSIONS_COUNT")
     license_node = one(children(permissions, ns + "license"), "ARTICLE_LICENSE_COUNT")
-    href = [value for key, value in license_node.attrs.items()
-            if jats._local_name(key) == "href"]
     expected_href = LICENCE_HREF[transfer["declared_license_id"]]
     if ns == ARCHIVING_14:
         # This profile has two separate declarations. One applies to text
@@ -315,15 +318,13 @@ def derive(raw: bytes, transfer: dict[str, Any]) -> tuple[bytes, dict[str, Any]]
                 {expected_href, expected_href.replace("https://", "http://", 1)},
                 "ARTICLE_LICENSE_UNCLEAR")
     else:
-        require(href == [expected_href], "ARTICLE_LICENSE_UNCLEAR")
-    licence_text = []
-    pending = [license_node]
-    while pending:
-        element = pending.pop()
-        licence_text.extend(p.lower() for p in element.parts if isinstance(p, str))
-        pending.extend(element.children)
-    require(not any(flag in " ".join(licence_text)
-                    for flag in ("all rights reserved", "not licensed", "no permission")),
+        href_keys = [key for key in license_node.attrs if jats._local_name(key) == "href"]
+        require(href_keys == [XLINK_HREF] and license_node.attrs[XLINK_HREF] == expected_href,
+                "ARTICLE_LICENSE_UNCLEAR")
+    # Preserve mixed-content order and treat layout whitespace uniformly.
+    compact_text = "".join(_license_text(license_node).casefold().split())
+    require(not any(flag in compact_text
+                    for flag in ("allrightsreserved", "notlicensed", "nopermission")),
             "ARTICLE_LICENSE_CONTRADICTORY")
     source, injections = _derive(raw, article)
     span = raw[article.start:article.end]
