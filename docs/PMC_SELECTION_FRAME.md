@@ -129,13 +129,116 @@ for future RW-01O development-pilot reporting.
 - The frame and its identifiers remain private. Only sanitized counts
   and digest continuity are emitted; even a frame digest is not proof of
   independence or chronological preregistration.
-- Original complete HTTP response bodies, article-specific rights and real
-  source-grounded independent reviewers remain **unavailable** in the
-  current network-disabled tool environment. Do not use CI egress,
-  a search snippet or an alternate tool to bypass that blocker.
+- This offline, network-disabled tool cannot acquire original HTTP response
+  bodies or authenticate rights and reviewers. One operator-acquired original
+  was replayed on 2026-12-02 ([receipt](https://github.com/Smkzz/ResearchWitness/issues/35#issuecomment-7335538224)); this known-correction
+  development case is not an independent label set. Do not use CI egress,
+  a search snippet or an alternate tool to bypass a runtime restriction.
 - Protected evaluation still requires RW-03/RW-05 custody qualification
   and fresh, genuinely untouched materials; this feature does not open
   those gates.
+
+## Prospective four-family development pilot — 2026-12-02
+
+**Design fixed before any new sampling query; no actual cohort selected or
+independently preregistered.** This proposed next RW-01O development slice
+is a feasibility check, not a powered or sealed experiment. It does not
+grant a new retrieval, storage, reviewer-contact or security permission.
+The single previously authorized GetRecord request was consumed on
+2026-12-02. Proceed with provider calls only under a separately established
+bounded authority and existing approved runtime/private destination.
+
+### Selection and frozen identities
+
+- Target exactly four new primary research families: two with an explicit
+  indexed published-erratum link and two with no indexed correction link
+  in the saved metadata snapshot. Neither stratum is a truth label; absence
+  of an erratum is not evidence that a paper has no errors. The choice of
+  randomized trials and January–March 2025 is an engineering feasibility
+  decision made without examining new candidate identities or results.
+- Use only the official PubMed ESearch and EFetch metadata interfaces
+  ([PubMed search guide](https://pubmed.ncbi.nlm.nih.gov/help/);
+  [E-utilities](https://www.ncbi.nlm.nih.gov/books/NBK25499/)).
+  The literal query is
+  `"Randomized Controlled Trial"[pt] AND "pubmed pmc"[sb] AND ("2025/01/01"[dp] : "2025/03/31"[dp])`.
+  Preserve the response, actual query translation, UTC time, count,
+  full PMID list and exact metadata byte digests privately. Require a
+  complete ESearch result (retmax 10000; stop if count exceeds cap or
+  IDs are incomplete). EFetch in sequential batches of at most 200 IDs,
+  at most 50 batches; no concurrent calls or automatic retries. Use
+  only bibliographic identifiers, publication types, date, linked
+  erratum/revision status and trial/family metadata for selection, not
+  abstracts, numerical results or correction content.
+- Require a unique PMCID and unambiguous primary article identity. Use
+  explicit PubMed correction metadata for stratum assignment. Unknown,
+  conflicting, retracted or expression-of-concern identities do not qualify
+  for either selection stratum. Preserve all preselection exclusions and
+  reasons. Consolidate linked versions and duplicate trial families; apply
+  a privately frozen, complete prior-exposure exclusion list (including
+  PMC11845954/PMC12063958 and all earlier development and historical cases).
+  If exposure history cannot be checked, stop rather than certify novelty.
+- Within each stratum, rank eligible families by lowercase hex SHA-256
+  of the UTF-8 string `RW-01O4-20261202|<canonical-primary-PMID>`,
+  using the lowest numeric eligible PMID as the family representative
+  and numeric PMID as the tie-break. Take the first two in each stratum.
+  If fewer than two are eligible in either stratum, stop inconclusive;
+  do not widen the date range or change the seed after seeing the results.
+  Retain the full screened denominator and ranks. The four selected
+  primary IDs form the private v1 selection frame; initialize every
+  ledger row to `not_attempted`. Keep related erratum/version identifiers
+  and metadata in a separate private lineage record.
+- Pin the entire sampling metadata, exposure exclusion list, selection
+  frame and audit configurations separately before obtaining any selected
+  full text. Require actual role separation and an independent pre-outcome
+  receipt for any claim of independent preregistration. Otherwise describe
+  the resulting pilot as operator-declared and development-exposed.
+
+### Execution and labels
+
+- Proposed maximum: four sequential primary full-text PMC GetRecord
+  attempts, one per selected family, only after article-specific rights
+  precheck. No substitution, retry, extra full-text route or replacement
+  after the frame is frozen. Respect the [official PMC OAI rules](https://pmc.ncbi.nlm.nih.gov/tools/oai).
+  Record exact decoded response, provider status/time/identity, actual
+  version, licence links and SHA-256 in the private ledger. If an attempted
+  response is unavailable, rights-excluded, parser-refused, a corrected
+  version, or reveals a related family, retain the original selection and
+  outcome. If a valid ledger state or lineage cannot be represented, report
+  the blocked/inconclusive record; never fabricate the version or review.
+- Use the accepted offline envelope adapter at
+  `b06ccc6aac362304cfb59a22d6e07283c50139e5`. Freeze the numerical candidate at that same commit
+  and the historical comparison arm at
+  `ad80c4103ae64ec82f0207ee373c5a7cbbb0f032` before selection.
+  Run the same default percentage audit on identical derived bytes, with
+  the same explicit structure/trace configuration in both arms. Replay
+  each arm with its own implementation fingerprints and retained manifest.
+  An unsupported arm is an abstention/refusal, not a negative result.
+  Do not alter parser or detector rules after observing these cases;
+  a repair becomes a separately identified exposed development result.
+- Two substantively independent reviewers must inventory supported
+  percentage relationships and their source-context denominators across
+  the selected source, not merely review alarms. Record per-relationship
+  eligibility, explicit source anchors, denominator, arithmetic validity,
+  ambiguous contexts and disagreement. Withhold detector outputs and
+  correction text/stratum from reviewers where possible; record any
+  inadvertent exposure. Freeze both reviews before unblinding algorithm
+  outputs and linked correction content, then reconcile transparently.
+  A correction index is not the independent label; a source showing an
+  updated value must be interpreted as that actual captured version.
+  No reviewer independence is inferred from model personas or names.
+- Report all four selected families, attempted/available/rights-eligible/
+  replayed/reviewed counts, relation-level adjudicated positives and
+  negatives, matches, misses, false alarms, abstentions, unsupported
+  regions, unresolved context and family conflicts. Use only independently
+  supported labels for descriptive agreement; preserve all unknowns and
+  do not publish identifiers, full text or accusations. With four
+  purposefully stratified families, there is no population precision,
+  recall, superiority, safety-rate or discovery-rate claim. Preserve
+  historical recovery 0/13 as a separate task.
+
+This is a fixed *design proposal*, not a completed selection, scientific
+preregistration, or acquisition receipt. No new metadata or full-text query
+was run to create it. The exact selected IDs and labels must stay private.
 
 All committed tests use **invented** XML and OAI identifiers. The tool
 never acquires, modifies, publishes or contacts any paper or author.

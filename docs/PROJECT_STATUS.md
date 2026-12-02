@@ -1,5 +1,36 @@
 # Project status
 
+## 2026-12-02: original PMC response captured and replayed (development-exposed)
+
+The operator's [2026-12-02 original-source receipt](https://github.com/Smkzz/ResearchWitness/issues/35#issuecomment-7335538224) records one HTTP 200 PMC GetRecord capture and replay of the development-exposed article, 8 arithmetic matches, 2 correction-concordant candidates and 8 abstentions. All 18 original source locations were checked. [PR #115](https://github.com/Smkzz/ResearchWitness/pull/115) fixed only the offline JATS Archiving 1.4 envelope and nested licence syntax, reproducing the frozen numerical findings. Independent scientific review remains pending.
+
+The authorized native operator reports one successful GetRecord at
+2026-12-02 04:53:06 UTC, 72,344 decoded bytes. The previously exposed source
+is PMC11845954.1. The source and individual review material remain private.
+The original supplied capture package refused the nested licence markup;
+the private transport observation retained the response without retry.
+The old numerical auditor (`ad80c4103ae64ec82f0207ee373c5a7cbbb0f032`)
+replayed the exact article span; the later format repair reproduced its
+frozen 18 results from the full envelope. The known correction concordance
+is limited to two Table 2 percentage cells; the manually checked Fisher
+p-value is not an automated detection. No out-of-sample accuracy, novel
+error discovery or independent scientific judgement is established.
+
+Engineering receipts: PR #115 final head `de02875a9e46321923075b7983d37fec622320b6` (13/13 exact-head checks);
+merged main `b06ccc6aac362304cfb59a22d6e07283c50139e5`,
+[CI](https://github.com/Smkzz/ResearchWitness/actions/runs/46815870882) and [CodeQL](https://github.com/Smkzz/ResearchWitness/actions/runs/46815870954) successful (11/11 postmerge jobs).
+The present documentation reconciliation verifies these GitHub receipts;
+it does not independently inspect or authenticate the private original bytes.
+
+**Next evidence gate:** prospective outcome-free selection of four new
+development-only work families, complete private attempt accounting and
+separate substantive source-context review. See
+[the prospective design](PMC_SELECTION_FRAME.md#prospective-four-family-development-pilot--2026-12-02).
+No new full-text request is authorized by this record. RW-01O and RW-01Q
+remain open, historical exact recovery remains 0/13, and protected custody
+and PDF execution remain unqualified. Older dated entries below preserve
+their historical evidence boundaries.
+
 ## Synthetic-only custody worker port
 
 The offline worker from source PR #12 (`78b26e2`) is ported as synthetic-only
@@ -32,11 +63,11 @@ Never delete `audit/.exclusive-lock` by hand: deleting it while a holder is live
 lets a second process acquire a lock on a new inode. Stop all workers, then use
 `recover`; leave unknown-content locks for manual review without deletion.
 
-**As of:** 2026-11-23
+**As of:** 2026-12-02
 **Version:** `0.3.1` (technically accepted engineering preview on main)
 **Release:** NO tagged GitHub Release / no PyPI upload
 **Branch:** protected `main`
-**Verified engineering baseline main:** `090e230223e00c14722de3cb33d5494d8fa77d96`
+**Verified engineering baseline main:** `b06ccc6aac362304cfb59a22d6e07283c50139e5`
 
 The current development instructions are [AGENTS.md](../AGENTS.md),
 [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) and [EXECUTION_STATE.json](EXECUTION_STATE.json).

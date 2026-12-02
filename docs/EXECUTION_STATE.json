@@ -2,7 +2,7 @@
   "schema_version": "researchwitness-execution-state.v1",
   "plan_id": "RW-PLAN-2026-10-24",
   "plan_revision": 3,
-  "updated_on": "2026-11-23",
+  "updated_on": "2026-12-02",
   "custody_worker_port": {
     "source_pr": 12,
     "source_commit": "78b26e2d9a31a1eafcc9a0f668b19f09283ce5e9",
@@ -67,11 +67,11 @@
   "plan_path": "docs/DEVELOPMENT_PLAN.md",
   "entry_point": "AGENTS.md",
   "baseline": {
-    "observed_main_sha": "090e230223e00c14722de3cb33d5494d8fa77d96",
-    "observed_on": "2026-11-05",
+    "observed_main_sha": "b06ccc6aac362304cfb59a22d6e07283c50139e5",
+    "observed_on": "2026-12-02",
     "version": "0.3.1",
     "release": "UNRELEASED",
-    "note": "RW-01O3 offline PMC OAI to JATS pilot PR #76 and 0.3.1 engineering preview PR #77 merged. 0.3.1 engineering-preview main 090e230223e00c14722de3cb33d5494d8fa77d96 passed 11/11 independent postmerge CI/CodeQL checks after PR #78. Source checkout still only qualified for offline development; no original PMC11845954 HTTP response was captured, Europe PMC historical exact source recovery 0/13, rights and independent labels unresolved, protected custody unqualified. No GitHub Release tag or PyPI publication. PR #78's original-XML accidental-VCS-output guard was merged as 090e230223e00c14722de3cb33d5494d8fa77d96 after 13/13 exact-head checks and 11/11 independent postmerge main checks. This is an accidental-commit guard, not general privacy assurance."
+    "note": "0.3.1 main b06ccc6aac362304cfb59a22d6e07283c50139e5 passed 11/11 postmerge CI/CodeQL jobs; PR #115 passed 13/13 exact-head checks. Authorized operator receipt records one original PMC11845954.1 GetRecord response (HTTP 200, 2026-12-02 04:53:06 UTC, 72344 decoded bytes), exact frozen article-span replay and full-envelope replay after a format-only repair. Eight matches, two known-correction-concordant mismatch candidates and eight abstentions; 18/18 source locations checked. Private raw bytes were not independently inspected in this documentation reconciliation. Independent scientific review and new-family pilot pending; historical recovery 0/13; protected custody unqualified. No tagged GitHub Release/PyPI publication."
   },
   "authority": {
     "routine_human_approval_required": false,
@@ -297,11 +297,16 @@
         "validation/current-source-comparison-20261028/pre-method-commitment.json",
         "validation/current-source-comparison-20261028/results.json",
         "https://github.com/Smkzz/ResearchWitness/commit/b4f2ebf390ad3e4c0817badb2144339011516338",
-        "https://github.com/Smkzz/ResearchWitness/pull/76"
+        "https://github.com/Smkzz/ResearchWitness/pull/76",
+        "https://github.com/Smkzz/ResearchWitness/issues/35#issuecomment-7335538224",
+        "https://github.com/Smkzz/ResearchWitness/pull/115",
+        "https://github.com/Smkzz/ResearchWitness/actions/runs/46815870882",
+        "https://github.com/Smkzz/ResearchWitness/actions/runs/46815870954",
+        "docs/PMC_SELECTION_FRAME.md"
       ],
       "blocker": {
         "category": "evidence",
-        "failed_operation": "Recover exact historical provider XML bodies and establish independent source-context evaluation.",
+        "failed_operation": "Recover exact historical provider XML bodies and establish independently adjudicated multi-family source-context evaluation; one current development-exposed PMC original was acquired and replayed.",
         "evidence": [
           "docs/REAL_SOURCE_ACQUISITION_2026-10-28.md",
           "validation/current-source-comparison-20261028/results.json"
@@ -311,8 +316,8 @@
           "Ordinary authorized provider XML/export browser operations; blocked routes stopped.",
           "Separately frozen provider-display derivative experiment: four captures, one failed control transfer, two articles executed, zero added optional-check coverage."
         ],
-        "unlock_condition": "Permission-cleared original files matching the historical source pins, or separately identified current original responses, plus actually independent source-context adjudication. RW-01O additionally requires original PMC OAI-PMH GetRecord envelopes. A display derivative or more synthetic tests does not satisfy these requirements.",
-        "next_unblocked_package": "None identified after RW-04L. Offline benchmark tooling cannot supply the missing originals or independent labels."
+        "unlock_condition": "Independent source-context and lineage adjudication of the captured development-exposed original, plus complete permission-cleared new-family selection, capture and review evidence. Historical exact Europe PMC recovery remains a separate 0/13 gate. Do not substitute display derivatives, known corrections, or synthetic tests for independent labels.",
+        "next_unblocked_package": "Prospective RW-01O4 four-family selection design recorded in docs/PMC_SELECTION_FRAME.md; actual selection/acquisition and review pending authorized execution and independent roles."
       },
       "completed_slices": [
         {
@@ -444,7 +449,7 @@
           "receipt": "https://github.com/Smkzz/ResearchWitness/pull/76"
         }
       ],
-      "next_action": "Original PMC11845954 full GetRecord response, permissible rights/transport evidence and genuinely separate source-context adjudication are still missing. Prepare a private original response via an already-authorized provider route; do not substitute an XML display, hand transcription, a posthoc hash or a synthetic OAI fixture. RW-01Q original historical Europe PMC recovery remains 0/13.",
+      "next_action": "Preserve the accepted original-source receipt and request independent source-context review through already-authorized separated roles; apply the fixed prospective four-family development design only with a bounded authorized acquisition runtime. Freeze selection and full attempt denominator before new source acquisition; no new GetRecord authorization is created by this record. Historical recovery 0/13.",
       "write_scope": [
         "docs/REAL_SOURCE_ACQUISITION_2026-10-28.md",
         "docs/EXECUTION_STATE.json",
@@ -583,7 +588,7 @@
           "Replayed pinned synthetic families with both frozen arms to demonstrate engineering gate reachability only.",
           "Checked the existing pilot handoff and RW-01O/RW-01Q issue records; they did not supply admissible original bodies, rights/transport evidence or independent source reviews."
         ],
-        "unlock_condition": "Obtain permission-cleared original response bytes and transport/rights evidence, plus genuinely separate source-context and lineage adjudication for the exposed RW-01O/RW-01Q pilot. Do not substitute synthetic replay or source-free power calculations.",
+        "unlock_condition": "Independently adjudicate source context and lineage and retain complete permission-cleared multi-family capture/attempt evidence. One original PMC11845954.1 response and known-correction concordance are now recorded under issue #35; they do not ground population effect estimates or a confirmatory study.",
         "next_unblocked_package": null
       },
       "completed_slices": [
@@ -703,7 +708,7 @@
           ]
         }
       ],
-      "next_action": "Resume real-source calibration and ground the study registration after the exposed RW-01O #35 / RW-01Q #50 pilot has admissible evidence. No additional source-free hypothetical power layers or promotion of declared labels to scientific truth."
+      "next_action": "Resume real-source calibration only after genuinely separate context labels and the prospective development pilot provide admissible family-level evidence. No additional source-free hypothetical power layers or promotion of declared labels to scientific truth."
     },
     {
       "id": "RW-05",

@@ -31,11 +31,15 @@ is not replaced by an opinion. Default incremental spending authorization is EUR
 
 ## Status
 
-The latest independently qualified 0.3.1 engineering-preview baseline on main is
-`090e230223e00c14722de3cb33d5494d8fa77d96` (2026-11-05). [PR #78](https://github.com/Smkzz/ResearchWitness/pull/78)
-passed 13/13 exact-head checks, followed by 11/11 independent postmerge
-[CI](https://github.com/Smkzz/ResearchWitness/actions/runs/41949465883) and
-[CodeQL](https://github.com/Smkzz/ResearchWitness/actions/runs/41949466016) jobs.
+The latest verified 0.3.1 engineering-preview baseline on main is
+`b06ccc6aac362304cfb59a22d6e07283c50139e5` (2026-12-02). [PR #115](https://github.com/Smkzz/ResearchWitness/pull/115)
+passed 13/13 exact-head checks, followed by 11/11 postmerge
+[CI](https://github.com/Smkzz/ResearchWitness/actions/runs/46815870882) and [CodeQL](https://github.com/Smkzz/ResearchWitness/actions/runs/46815870954) jobs.
+The [original-source pilot receipt](https://github.com/Smkzz/ResearchWitness/issues/35#issuecomment-7335538224) records a real PMC capture,
+exact offline replay, two candidates agreeing with a known published correction,
+eight matches and eight abstentions. This previously exposed single-article
+result is not an independent discovery, precision/recall estimate or scientific
+validation. Independent source-context review remains pending.
 See [project status](docs/PROJECT_STATUS.md) for exact receipts. There is no
 tagged GitHub Release or PyPI publication; scientific source/rights/reviewer
 and protected-custody qualification remain incomplete.
@@ -202,10 +206,12 @@ python -m tools.pmc_oai_jats_pilot \
 ```
 
 Only supported JATS relationships are checked; arithmetic discrepancies remain
-**unreviewed candidates**. The old 13 Europe PMC originals and new PMC GetRecord
-original response entities have **not been recovered** by developing this tool.
-Tests use fabricated XML; the historical source / licence / independent-label
-/ protected-custody gates remain open.
+**unreviewed candidates**. One original PMC GetRecord response was acquired
+by an authorized operator and replayed offline on 2026-12-02
+([receipt](https://github.com/Smkzz/ResearchWitness/issues/35#issuecomment-7335538224)). It does not recover the old 13 Europe PMC originals
+(still 0/13). Public tests use fabricated XML; independent source-context,
+multi-family evidence, rights adjudication and protected-custody gates remain
+open. See the [prospective next-pilot design](docs/PMC_SELECTION_FRAME.md#prospective-four-family-development-pilot--2026-12-02).
 
 ## Local JATS preview UI
 
