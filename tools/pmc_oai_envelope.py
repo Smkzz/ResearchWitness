@@ -28,6 +28,9 @@ RECEIPT_VERSION = "rw-pmc-oai-derivation.v1"
 PROFILE = "getrecord-exact-article-span-namespace-injection.v1"
 ENDPOINT = "https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/"
 OAI = "http://www.openarchives.org/OAI/2.0/}"
+ARCHIVING_14 = "https://jats.nlm.nih.gov/ns/archiving/1.4/}"
+ALI_LICENSE_REF = "http://www.niso.org/schemas/ali/1.0/}license_ref"
+XLINK_HREF = "http://www.w3.org/1999/xlink}href"
 XINCLUDE = "http://www.w3.org/2001/XInclude}"
 MAX_ENVELOPE_BYTES = jats.MAX_SOURCE_BYTES + 2 * 1024 * 1024
 MAX_TRANSFER_BYTES = 32 * 1024
@@ -213,7 +216,7 @@ def _semantic_equal(left: Node, right: jats._Node) -> bool:
 
 
 def _derive(raw: bytes, article: Node) -> tuple[bytes, int]:
-    require(article.tag in ("article", "http://jats.nlm.nih.gov}article"),
+    require(article.tag in ("article", "http://jats.nlm.nih.gov}article", ARCHIVING_14 + "article"),
             "ARTICLE_NAMESPACE_UNSUPPORTED")
     embedded = raw[article.start:article.end]
     require(embedded and embedded[-1:] == b">" and article.tag_end < article.end,
@@ -284,7 +287,7 @@ def derive(raw: bytes, transfer: dict[str, Any]) -> tuple[bytes, dict[str, Any]]
     front = one(children(article, ns + "front"), "ARTICLE_FRONT_COUNT")
     article_meta = one(children(front, ns + "article-meta"), "ARTICLE_META_COUNT")
     pmc_ids = [x for x in children(article_meta, ns + "article-id")
-               if x.attrs.get("pub-id-type") == "pmc"]
+               if x.attrs.get("pub-id-type") in {"pmc", "pmcid"}]
     article_id = text_only(one(pmc_ids, "ARTICLE_PMC_ID_COUNT"), "ARTICLE_PMC_ID_NOT_TEXT")
     numeric = OAI_ID.fullmatch(requested).group(1)
     require(article_id in (numeric, "PMC" + numeric), "ARTICLE_PMC_ID_MISMATCH")
@@ -292,9 +295,27 @@ def derive(raw: bytes, transfer: dict[str, Any]) -> tuple[bytes, dict[str, Any]]
     license_node = one(children(permissions, ns + "license"), "ARTICLE_LICENSE_COUNT")
     href = [value for key, value in license_node.attrs.items()
             if jats._local_name(key) == "href"]
-    require(len(href) == 1
-            and href[0] == LICENCE_HREF[transfer["declared_license_id"]],
-            "ARTICLE_LICENSE_UNCLEAR")
+    expected_href = LICENCE_HREF[transfer["declared_license_id"]]
+    if ns == ARCHIVING_14:
+        # This profile has two separate declarations. One applies to text
+        # mining; the article-wide statement must independently agree.
+        require(transfer["declared_license_id"] == "CC-BY-4.0"
+                and not license_node.attrs and len(license_node.children) == 2
+                and all(not part.strip() for part in license_node.parts if isinstance(part, str)),
+                "ARTICLE_LICENSE_UNCLEAR")
+        ref = one(children(license_node, ALI_LICENSE_REF), "ARTICLE_LICENSE_UNCLEAR")
+        require(ref.attrs == {"specific-use": "textmining", "content-type": "ccbylicense"}
+                and text_only(ref, "ARTICLE_LICENSE_UNCLEAR") == expected_href,
+                "ARTICLE_LICENSE_UNCLEAR")
+        paragraph = one(children(license_node, ns + "license-p"), "ARTICLE_LICENSE_UNCLEAR")
+        require(not paragraph.attrs and len(paragraph.children) == 1, "ARTICLE_LICENSE_UNCLEAR")
+        link = one(children(paragraph, ns + "ext-link"), "ARTICLE_LICENSE_UNCLEAR")
+        require(link.attrs == {"ext-link-type": "uri", XLINK_HREF: expected_href}
+                and text_only(link, "ARTICLE_LICENSE_UNCLEAR") in
+                {expected_href, expected_href.replace("https://", "http://", 1)},
+                "ARTICLE_LICENSE_UNCLEAR")
+    else:
+        require(href == [expected_href], "ARTICLE_LICENSE_UNCLEAR")
     licence_text = []
     pending = [license_node]
     while pending:

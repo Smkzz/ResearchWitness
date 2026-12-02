@@ -27,6 +27,11 @@ This is a fictional template, not a valid original response or verified licence 
 
 ## Offline extract and replay
 
+The adapter accepts a single article identifier tagged `pmc` or `pmcid`.
+For the JATS Archiving 1.4 namespace, its supported CC BY 4.0 profile requires
+both the ALI text-mining reference and the article licence paragraph's XLink
+to identify the same declared licence. Other structures require review.
+
 Operate inside an existing private directory. Never commit original response, standalone article, raw review data or private receipts.
 
     python -m tools.pmc_oai_envelope --action extract --raw-envelope PRIVATE_response.xml --transfer PRIVATE_transfer.json --output-source PRIVATE_derived.xml > PRIVATE_receipt.json

@@ -105,6 +105,47 @@ def test_allowed_explicit_jats_namespace_is_preserved():
     assert record["derived_jats_sha256"] == sha256(source).hexdigest()
 
 
+def archiving_example():
+    raw = example(article_ns="https://jats.nlm.nih.gov/ns/archiving/1.4/")
+    href = pmc.LICENCE_HREF["CC-BY-4.0"]
+    nested = (
+        '<license><ali:license_ref xmlns:ali="http://www.niso.org/schemas/ali/1.0/" '
+        f'specific-use="textmining" content-type="ccbylicense">{href}</ali:license_ref>'
+        f'<license-p>Article licence: <ext-link ext-link-type="uri" xlink:href="{href}">'
+        f'{href}</ext-link></license-p></license>'
+    )
+    return raw.replace(b'pub-id-type="pmc"', b'pub-id-type="pmcid"').replace(
+        raw[raw.index(b'<license '):raw.index(b'</license>') + len(b'</license>')],
+        nested.encode())
+
+
+def test_archiving_record_replays_with_agreeing_article_and_textmining_links():
+    raw = archiving_example()
+    source, record = pmc.derive(raw, transfer(raw))
+    envelope = pmc.receipt_envelope(record)
+    assert pmc.replay(raw, transfer(raw), source, envelope,
+                      expected_receipt_sha256=envelope["receipt_sha256"])["status"] == (
+                          "RAW_SPAN_AND_DERIVED_JATS_REPLAYED")
+
+
+@pytest.mark.parametrize(("old", "new", "error"), [
+    (b"</article-id>", b'</article-id><article-id pub-id-type="pmc">PMC99999</article-id>',
+     "ARTICLE_PMC_ID_COUNT"),
+    (b'by/4.0/</ali:', b'by-nc/4.0/</ali:', "ARTICLE_LICENSE_UNCLEAR"),
+    (b'by/4.0/</ext-link>', b'by-nc/4.0/</ext-link>', "ARTICLE_LICENSE_UNCLEAR"),
+    (b'<license-p>', b'<license-p specific-use="subset">', "ARTICLE_LICENSE_UNCLEAR"),
+    (b'Article licence:', b'All rights reserved:', "ARTICLE_LICENSE_CONTRADICTORY"),
+    (b'http://www.niso.org/', b'https://example.invalid/', "ARTICLE_LICENSE_UNCLEAR"),
+    (b'</license-p>', b'<ext-link/></license-p>', "ARTICLE_LICENSE_UNCLEAR"),
+])
+def test_archiving_requires_unique_identity_and_agreeing_licence_evidence(old, new, error):
+    template = archiving_example()
+    assert old in template
+    raw = template.replace(old, new)
+    with pytest.raises(vb.BenchmarkError, match=error):
+        pmc.derive(raw, transfer(raw))
+
+
 def test_external_pin_replay_catches_mutated_source_record_and_claims():
     raw = example()
     source, record = pmc.derive(raw, transfer(raw))
